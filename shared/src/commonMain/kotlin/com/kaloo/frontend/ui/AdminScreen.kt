@@ -59,7 +59,7 @@ fun AdminScreen(username: String, onLogout: () -> Unit) {
             users = api.getUsers()
             error = ""
         } catch (e: Exception) {
-            error = "Error de conexiOn: ${e.message}"
+            error = "Error de conexión: ${e.message}"
         } finally {
             isLoading = false
         }
@@ -99,12 +99,12 @@ fun AdminScreen(username: String, onLogout: () -> Unit) {
                         }
                         Text("Editar establecimiento", style = MaterialTheme.typography.titleSmall)
                         OutlinedTextField(name, { name = it }, label = { Text("Nombre") }, modifier = Modifier.fillMaxWidth())
-                        OutlinedTextField(address, { address = it }, label = { Text("DirecciOn") }, modifier = Modifier.fillMaxWidth())
-                        OutlinedTextField(phone, { phone = it }, label = { Text("TelEfono") }, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(address, { address = it }, label = { Text("Dirección") }, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(phone, { phone = it }, label = { Text("Teléfono") }, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(email, { email = it }, label = { Text("Email") }, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(openingHours, { openingHours = it }, label = { Text("Horario") }, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(managerName, { managerName = it }, label = { Text("Nombre del gerente") }, modifier = Modifier.fillMaxWidth())
-                        OutlinedTextField(managerPhone, { managerPhone = it }, label = { Text("TelEfono gerente (objetos perdidos)") }, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(managerPhone, { managerPhone = it }, label = { Text("Teléfono gerente (objetos perdidos)") }, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(lostAndFoundNote, { lostAndFoundNote = it }, label = { Text("Nota objetos perdidos") }, modifier = Modifier.fillMaxWidth())
                         if (status.isNotEmpty()) Text(status, color = MaterialTheme.colorScheme.primary)
                         Button(
@@ -112,8 +112,9 @@ fun AdminScreen(username: String, onLogout: () -> Unit) {
                                 scope.launch {
                                     isSaving = true; status = ""
                                     try {
+                                        val current = establishment ?: return@launch
                                         val updated = api.updateEstablishment(
-                                            establishment!!.copy(
+                                            current.copy(
                                                 name = name, address = address, phone = phone, email = email,
                                                 openingHours = openingHours, managerName = managerName,
                                                 managerPhone = managerPhone, lostAndFoundNote = lostAndFoundNote
@@ -127,7 +128,7 @@ fun AdminScreen(username: String, onLogout: () -> Unit) {
                                     } finally { isSaving = false }
                                 }
                             },
-                            enabled = !isSaving,
+                            enabled = !isSaving && establishment != null,
                             modifier = Modifier.fillMaxWidth()
                         ) { Text(if (isSaving) "Guardando..." else "Guardar cambios") }
                     }
@@ -151,7 +152,7 @@ fun AdminScreen(username: String, onLogout: () -> Unit) {
                                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text("Contacto objetos perdidos", style = MaterialTheme.typography.titleSmall)
                                     Text("Gerente: ${info.managerName}")
-                                    Text("TelEfono: ${info.managerPhone}")
+                                    Text("Teléfono: ${info.managerPhone}")
                                     info.note?.let { Text(it) }
                                 }
                             }
@@ -178,8 +179,8 @@ fun AdminScreen(username: String, onLogout: () -> Unit) {
                             Card(modifier = Modifier.fillMaxWidth()) {
                                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(s.username, style = MaterialTheme.typography.titleSmall)
-                                    Text("Racha actual: ${s.currentStreak} dIas")
-                                    Text("Mejor racha: ${s.longestStreak} dIas")
+                                    Text("Racha actual: ${s.currentStreak} días")
+                                    Text("Mejor racha: ${s.longestStreak} días")
                                     Text("Check-ins: ${s.totalCheckIns}")
                                     s.lastCheckIn?.let { Text("Último: $it", style = MaterialTheme.typography.bodySmall) }
                                 }
@@ -190,7 +191,7 @@ fun AdminScreen(username: String, onLogout: () -> Unit) {
             }
 
             OutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth()) {
-                Text("Cerrar sesiOn")
+                Text("Cerrar sesión")
             }
         }
     }

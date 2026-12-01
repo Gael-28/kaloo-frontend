@@ -90,10 +90,10 @@ kotlin {
             implementation("io.ktor:ktor-client-okhttp:3.0.3")
         }
         iosMain.dependencies {
-            implementation("io.ktor:ktor-client-darwin:2.3.12")
+            implementation("io.ktor:ktor-client-darwin:3.0.3")
         }
         jvmMain.dependencies {
-            implementation("io.ktor:ktor-client-okhttp:2.3.12")
+            implementation("io.ktor:ktor-client-okhttp:3.0.3")
         }
         commonMain {
             kotlin.srcDir(generateAppConfig)

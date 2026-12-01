@@ -31,6 +31,9 @@ object ImagePixelator {
      * Promedia cada bloque [block] x [block] y repite el color.
      */
     fun pixelate(pixels: IntArray, width: Int, height: Int, block: Int): IntArray {
+        require(block > 0) { "block must be > 0" }
+        require(width > 0 && height > 0) { "width and height must be > 0" }
+        require(pixels.size >= width * height) { "pixels.size must be >= width * height" }
         val out = IntArray(pixels.size)
         for (y in 0 until height) {
             for (x in 0 until width) {

@@ -96,7 +96,7 @@ fun NutritionTab(api: ClientApi) {
             onClick = {
                 val w = weight.toFloatOrNull()
                 val h = height.toFloatOrNull()
-                if (w != null && h != null && h > 0) {
+                if (w != null && h != null && w > 0 && h > 0) {
                     scope.launch {
                         isLoading = true
                         try {
@@ -105,7 +105,7 @@ fun NutritionTab(api: ClientApi) {
                             bmiResult = "Tu IMC: $roundedBmi"
                             recommendation = res.recommendation
                         } catch (e: Exception) {
-                            recommendation = "Error de conexiOn: ${e.message}"
+                            recommendation = "Error de conexión: ${e.message}"
                         } finally {
                             isLoading = false
                         }
@@ -208,7 +208,7 @@ fun CoachesTab(api: ClientApi, username: String) {
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("Entrenador en turno: Entrenador Kaloo", style = MaterialTheme.typography.titleSmall)
-                Text("Estado: En lInea", style = MaterialTheme.typography.bodySmall)
+                Text("Estado: En línea", style = MaterialTheme.typography.bodySmall)
             }
         }
 
@@ -273,7 +273,7 @@ fun LostItemsTab(api: ClientApi) {
             info = api.getLostAndFound()
             error = ""
         } catch (e: Exception) {
-            error = "Error de conexiÃ³n: ${e.message}"
+            error = "Error de conexión: ${e.message}"
         } finally {
             isLoading = false
         }
@@ -294,7 +294,7 @@ fun LostItemsTab(api: ClientApi) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(info!!.establishmentName, style = MaterialTheme.typography.titleSmall)
                         Text("Gerente: ${info!!.managerName}", style = MaterialTheme.typography.bodyLarge)
-                        Text("TelÃ©fono: ${info!!.managerPhone}", style = MaterialTheme.typography.bodyLarge)
+                        Text("Teléfono: ${info!!.managerPhone}", style = MaterialTheme.typography.bodyLarge)
                         info!!.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                         Text(info!!.message, style = MaterialTheme.typography.bodyMedium)
                     }
@@ -310,11 +310,11 @@ fun LostItemsTab(api: ClientApi) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("Reportar objeto", style = MaterialTheme.typography.titleSmall)
                         OutlinedTextField(itemName, { itemName = it }, label = { Text("Nombre del objeto") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                        OutlinedTextField(itemDesc, { itemDesc = it }, label = { Text("DescripciÃ³n") }, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(itemDesc, { itemDesc = it }, label = { Text("Descripción") }, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(itemColor, { itemColor = it }, label = { Text("Color (ej. negro, gris, azul)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            OutlinedButton(onClick = pickers.pickGallery) { Text("Galeria") }
-                            OutlinedButton(onClick = pickers.takePhoto) { Text("Camara") }
+                            OutlinedButton(onClick = pickers.pickGallery) { Text("Galería") }
+                            OutlinedButton(onClick = pickers.takePhoto) { Text("Cámara") }
                             if (itemImageBase64 != null) Text("Foto lista", color = MaterialTheme.colorScheme.primary)
                         }
                         if (formMsg.isNotEmpty()) Text(formMsg, style = MaterialTheme.typography.bodySmall)
@@ -430,15 +430,15 @@ fun StreakTab(api: ClientApi, username: String) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("Racha 🔥", style = MaterialTheme.typography.titleMedium)
-        Text("Registra tu asistencia cada dIa para mantener tu racha.")
+        Text("Registra tu asistencia cada día para mantener tu racha.")
         when {
             isLoading -> Text("Cargando...")
             error.isNotEmpty() -> Text(error, color = MaterialTheme.colorScheme.error)
             streak != null -> {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Racha actual: ${streak!!.currentStreak} dIas 🔥", style = MaterialTheme.typography.titleLarge)
-                        Text("Racha mAs larga: ${streak!!.longestStreak} dIas")
+                        Text("Racha actual: ${streak!!.currentStreak} días 🔥", style = MaterialTheme.typography.titleLarge)
+                        Text("Racha más larga: ${streak!!.longestStreak} días")
                         Text("Asistencias totales: ${streak!!.totalCheckIns}")
                         streak!!.lastCheckIn?.let { Text("Última asistencia: $it") }
                         streak!!.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }

@@ -4,5 +4,11 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Necesita acceso a la camara para agregar fotos de objetos perdidos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Necesita acceso a tus fotos para agregar imagenes de objetos perdidos.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Necesita permiso para guardar imagenes en tu biblioteca.</string>
 </dict>
 </plist>

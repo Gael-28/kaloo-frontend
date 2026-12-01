@@ -1,5 +1,7 @@
 package com.kaloo.frontend.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Base64
@@ -8,6 +10,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import java.io.ByteArrayOutputStream
 
 @Composable
@@ -38,10 +41,27 @@ actual fun rememberImagePicker(onPicked: (String) -> Unit): ImagePickers {
         if (bitmap != null) handleBitmap(bitmap)
     }
 
-    return remember(gallery, camera) {
+    val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) camera.launch(null)
+    }
+
+    fun takePhoto() {
+        val hasCameraPermission = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.CAMERA
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (hasCameraPermission) {
+            camera.launch(null)
+        } else {
+            cameraPermission.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    return remember(gallery, camera, cameraPermission, context) {
         ImagePickers(
             pickGallery = { gallery.launch("image/*") },
-            takePhoto = { camera.launch(null) }
+            takePhoto = ::takePhoto
         )
     }
 }

@@ -1,5 +1,6 @@
 package com.kaloo.frontend
 
+import com.kaloo.frontend.config.BuildKonfig
 import platform.UIKit.UIDevice
 
 class IOSPlatform: Platform {
@@ -8,4 +9,4 @@ class IOSPlatform: Platform {
 
 actual fun getPlatform(): Platform = IOSPlatform()
 
-actual fun platformApiBaseUrl(): String = "http://localhost:8080"
+actual fun platformApiBaseUrl(): String = BuildKonfig.API_BASE_URL

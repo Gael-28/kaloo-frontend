@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
+    // Hola soy Dana :D
     val api = remember { AuthApi() }
     val scope = rememberCoroutineScope()
 
@@ -29,7 +30,7 @@ fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
     ) {
         PixelatedPlaceholder()
         Spacer(modifier = Modifier.height(16.dp))
-        Text("ProyectoGym - Kaloo", style = MaterialTheme.typography.headlineMedium)
+        Text("ProyectoGym - Dana", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(24.dp))
 
         OutlinedTextField(
@@ -44,7 +45,7 @@ fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("ContraseNa") },
+            label = { Text("Contraseña") },
             visualTransformation = PasswordVisualTransformation(),
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
@@ -61,20 +62,22 @@ fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
                 scope.launch {
                     isLoading = true
                     errorMessage = ""
-                    val response = api.login(LoginRequest(username, password))
-                    isLoading = false
-
-                    if (response.success && response.username != null) {
-                        onLoginSuccess(response.username, response.role)
-                    } else {
-                        errorMessage = response.message ?: "Credenciales invAlidas"
+                    try {
+                        val response = api.login(LoginRequest(username.trim(), password))
+                        if (response.success && response.username != null) {
+                            onLoginSuccess(response.username, response.role)
+                        } else {
+                            errorMessage = response.message ?: "Credenciales inválidas"
+                        }
+                    } finally {
+                        isLoading = false
                     }
                 }
             },
             enabled = !isLoading,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(if (isLoading) "Verificando..." else "Iniciar SesiOn")
+            Text(if (isLoading) "Verificando..." else "Iniciar sesión")
         }
     }
 }
