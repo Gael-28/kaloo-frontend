@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
-    // Hola soy Dana :D
+
     val api = remember { AuthApi() }
     val scope = rememberCoroutineScope()
 
