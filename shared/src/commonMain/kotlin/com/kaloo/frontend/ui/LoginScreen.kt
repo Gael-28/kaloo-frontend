@@ -30,7 +30,7 @@ fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
     ) {
         PixelatedPlaceholder()
         Spacer(modifier = Modifier.height(16.dp))
-        Text("ProyectoGym - Danna", style = MaterialTheme.typography.headlineMedium)
+        Text("ProyectoGym - Dana", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(24.dp))
 
         OutlinedTextField(
