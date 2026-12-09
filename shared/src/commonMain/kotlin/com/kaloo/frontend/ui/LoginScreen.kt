@@ -7,8 +7,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+<<<<<<< HEAD
+import com.kaloo.frontend.data.AuthApi
+import com.kaloo.frontend.model.LoginRequest
+=======
 import com.kaloo.frontend.AuthApi
 import com.kaloo.frontend.LoginRequest
+>>>>>>> origin/main
 import com.kaloo.frontend.utils.PixelatedPlaceholder
 import kotlinx.coroutines.launch
 
@@ -24,7 +29,11 @@ fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
     var isLoading by remember { mutableStateOf(false) }
 
     Column(
+<<<<<<< HEAD
+        modifier = Modifier.fillMaxSize().padding(24.dp),
+=======
         modifier = Modifier.fillMaxSize().imePadding().padding(24.dp),
+>>>>>>> origin/main
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -35,7 +44,11 @@ fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
 
         OutlinedTextField(
             value = username,
+<<<<<<< HEAD
+            onValueChange = { username = it },
+=======
             onValueChange = { username = it; errorMessage = "" },
+>>>>>>> origin/main
             label = { Text("Usuario") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
@@ -44,7 +57,11 @@ fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
 
         OutlinedTextField(
             value = password,
+<<<<<<< HEAD
+            onValueChange = { password = it },
+=======
             onValueChange = { password = it; errorMessage = "" },
+>>>>>>> origin/main
             label = { Text("Contraseña") },
             visualTransformation = PasswordVisualTransformation(),
             singleLine = true,
@@ -60,7 +77,10 @@ fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
         Button(
             onClick = {
                 scope.launch {
+<<<<<<< HEAD
+=======
                     if (isLoading) return@launch
+>>>>>>> origin/main
                     isLoading = true
                     errorMessage = ""
                     try {
@@ -75,7 +95,11 @@ fun LoginScreen(onLoginSuccess: (String, String?) -> Unit) {
                     }
                 }
             },
+<<<<<<< HEAD
+            enabled = !isLoading,
+=======
             enabled = !isLoading && username.isNotBlank() && password.isNotEmpty(),
+>>>>>>> origin/main
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(if (isLoading) "Verificando..." else "Iniciar sesión")

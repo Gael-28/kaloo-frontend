@@ -1,19 +1,22 @@
-package com.kaloo.frontend // Usa tu paquete real
+package com.kaloo.frontend
 
 import android.os.Bundle
-import android.widget.Toast
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.biometric.BiometricPrompt
-import androidx.core.content.ContextCompat
-import androidx.fragment.app.FragmentActivity
-import java.util.concurrent.Executor
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import com.kaloo.frontend.ui.App
 
-class MainActivity : FragmentActivity() {
-
+class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         setContent {
+<<<<<<< HEAD
+            App()
+=======
             // App() recibe onBiometricAction(action, username, role, onSuccess, onError):
             // al autenticarse la huella, devolvemos el usuario/rol que ya traía la acción.
             App(onBiometricAction = { _, username, role, onSuccess, onError ->
@@ -22,9 +25,17 @@ class MainActivity : FragmentActivity() {
                     onError = { mensaje -> onError(mensaje) }
                 )
             })
+>>>>>>> origin/main
         }
     }
+}
 
+<<<<<<< HEAD
+@Preview
+@Composable
+fun AppAndroidPreview() {
+    App()
+=======
     // Agregamos los parámetros onSuccess y onError
     private fun mostrarLectorBiometrico(onSuccess: () -> Unit, onError: (String) -> Unit) {
         val executor: Executor = ContextCompat.getMainExecutor(this)
@@ -59,4 +70,5 @@ class MainActivity : FragmentActivity() {
 
         biometricPrompt.authenticate(promptInfo)
     }
+>>>>>>> origin/main
 }
